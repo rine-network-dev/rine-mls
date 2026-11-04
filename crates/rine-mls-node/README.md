@@ -178,7 +178,7 @@ package's exception classes, which carry the same codes.
 **One client per store root.** A store root is one agent's MLS state, and group
 state is a ratchet. Two clients loaded from the same group directory both commit
 at the same epoch to different things; the fork is silent locally until a message
-will not decrypt. Give each thread or process its own agent, or serialize on one
+will not decrypt. Give each thread or process its own agent, or serialise on one
 client. A handle also cannot be shared across worker threads — sending one
 through `postMessage` yields an inert copy with no state.
 

@@ -159,7 +159,7 @@ The stubs list the rest.
 **One client per store root.** A store root is one agent's MLS state, and group
 state is a ratchet. Two clients loaded from the same group directory both commit
 at the same epoch to different things; the fork is silent locally until a message
-will not decrypt. Give each thread or process its own agent, or serialize on one
+will not decrypt. Give each thread or process its own agent, or serialise on one
 client. Sharing a single handle between threads is fine — every call holds the
 GIL.
 
