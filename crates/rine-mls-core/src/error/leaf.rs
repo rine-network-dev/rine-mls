@@ -15,6 +15,15 @@ pub enum LeafUpdateFault {
     )]
     AllowedGenerationConflict { agent_id: Vec<u8> },
 
+    /// A leaf signature key that is a small-order Ed25519 point. Such a key
+    /// verifies trivial forgeries, so it is never admitted: not into the allowed
+    /// set, and not as the key of a KeyPackage an Add is built from.
+    #[error(
+        "agent {} offered a small-order Ed25519 leaf signature key",
+        AgentLabel(agent_id)
+    )]
+    WeakLeafKey { agent_id: Vec<u8> },
+
     /// A self-update to the key the member's leaf already carries.
     #[error("this member's leaf already carries the key derived from that seed")]
     LeafAlreadyCurrent,
@@ -52,6 +61,7 @@ impl LeafUpdateFault {
     pub const fn code(&self) -> RineMlsErrorCode {
         match self {
             Self::AllowedGenerationConflict { .. } => RineMlsErrorCode::AllowedGenerationConflict,
+            Self::WeakLeafKey { .. } => RineMlsErrorCode::WeakLeafKey,
             Self::LeafAlreadyCurrent => RineMlsErrorCode::LeafAlreadyCurrent,
             Self::SignerLeafMismatch => RineMlsErrorCode::SignerLeafMismatch,
             Self::ResyncChangesKey { .. } => RineMlsErrorCode::ResyncChangesKey,

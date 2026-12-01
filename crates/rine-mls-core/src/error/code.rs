@@ -75,6 +75,8 @@ pub enum RineMlsErrorCode {
     GroupInfoWithoutTree,
     /// The allowed set already holds the pair at another generation.
     AllowedGenerationConflict,
+    /// A small-order Ed25519 leaf signature key, refused at admission.
+    WeakLeafKey,
     /// A self-update to the key the leaf already carries.
     LeafAlreadyCurrent,
     /// A self-update from a seat whose signer is not its leaf's key.
@@ -125,6 +127,7 @@ impl RineMlsErrorCode {
             Self::AmbiguousSeat => "RINE_MLS_AMBIGUOUS_SEAT",
             Self::GroupInfoWithoutTree => "RINE_MLS_GROUP_INFO_WITHOUT_TREE",
             Self::AllowedGenerationConflict => "RINE_MLS_ALLOWED_GENERATION_CONFLICT",
+            Self::WeakLeafKey => "RINE_MLS_WEAK_LEAF_KEY",
             Self::LeafAlreadyCurrent => "RINE_MLS_LEAF_ALREADY_CURRENT",
             Self::SignerLeafMismatch => "RINE_MLS_SIGNER_LEAF_MISMATCH",
             Self::ResyncChangesKey => "RINE_MLS_RESYNC_CHANGES_KEY",

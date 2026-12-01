@@ -5,6 +5,26 @@ documented here.
 
 This project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.2.1] - 2026-12-01
+
+Crypto dependency update with one new refusal. Outputs and stored group state are
+unchanged, and this release interoperates with the previous one in both directions.
+
+### Changed
+
+- **curve25519-dalek 5.1.0.** The crypto dependencies move to curve25519-dalek 5.1.0,
+  which fixes RUSTSEC-2026-0620. Release builds of `rine-mls` were not exposed.
+- **Strict Ed25519 verification.** Every Ed25519 signature the library checks (leaf
+  nodes, KeyPackages, commits, GroupInfos) is verified strictly.
+
+### Added
+
+- **Weak leaf keys are refused.** A small-order (weak) Ed25519 leaf key is refused
+  with the new error code `RINE_MLS_WEAK_LEAF_KEY` (Python `WeakLeafKeyError`). It is
+  raised by `AllowedIdentities.insert`, `add_member`, `add_members` and
+  `key_package_signature_key` (`insert`, `addMember`, `addMembers` and
+  `keyPackageSignatureKey` on npm), next to `RINE_MLS_ALLOWED_GENERATION_CONFLICT`.
+
 ## [0.2.0] - 2026-10-29
 
 The first release built for rine's org-root key model. A group member's leaf key now

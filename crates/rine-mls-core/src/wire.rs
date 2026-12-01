@@ -1,5 +1,6 @@
 use mls_rs::{MlsMessage, WireFormat};
 
+use crate::allowed::refuse_weak_leaf_key;
 use crate::error::{MlsBlobKind, Result, RineMlsError};
 use crate::suite::RineCipherSuite;
 
@@ -63,16 +64,30 @@ pub(crate) fn decode(
 /// peer has to drain and republish, and `index` says which member it is.
 ///
 /// A blob of the right shape but the wrong ciphersuite is a different failure
-/// with a different remedy, and keeps its own error.
+/// with a different remedy, and keeps its own error. So does a KeyPackage whose
+/// leaf signature key is a small-order point: it is refused here, before an Add
+/// is built from it, rather than left to fail its signature check later.
 pub(crate) fn decode_key_package(
     bytes: &[u8],
     index: usize,
     suite: RineCipherSuite,
 ) -> Result<MlsMessage> {
-    match decode(bytes, MlsBlobKind::KeyPackage, suite) {
+    let message = match decode(bytes, MlsBlobKind::KeyPackage, suite) {
         Err(RineMlsError::Mls(_) | RineMlsError::UnexpectedBlob { .. }) => {
-            Err(RineMlsError::UnreadableKeyPackage { index })
+            return Err(RineMlsError::UnreadableKeyPackage { index })
         }
-        other => other,
+        other => other?,
+    };
+
+    if let Some(key_package) = message.as_key_package() {
+        let identity = key_package.signing_identity();
+        let agent_id = identity
+            .credential
+            .as_basic()
+            .map_or(&[][..], |c| &c.identifier);
+
+        refuse_weak_leaf_key(agent_id, &identity.signature_key)?;
     }
+
+    Ok(message)
 }

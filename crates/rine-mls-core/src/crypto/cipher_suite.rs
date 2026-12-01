@@ -1,5 +1,7 @@
 //! Every method here forwards to a primitive assembled in the parent module and
 //! computes nothing itself — the file is a line-by-line check of that claim.
+//! The one exception is `verify`, which forwards to [`super::ed25519`]'s strict
+//! check instead of the provider's non-strict one.
 
 use mls_rs_core::crypto::{
     CipherSuite, CipherSuiteProvider, HpkeCiphertext, HpkePsk, HpkePublicKey, HpkeSecretKey,
@@ -9,11 +11,10 @@ use mls_rs_core::error::IntoAnyError;
 use mls_rs_crypto_hpke::context::{ContextR, ContextS};
 use mls_rs_crypto_rustcrypto::{aead::Aead, kdf::Kdf};
 use mls_rs_crypto_traits::{AeadType, KdfType};
-use rand_core::{OsRng, RngCore};
 use zeroize::Zeroizing;
 
 use super::error::RineCryptoError;
-use super::RineCipherSuiteProvider;
+use super::{ed25519, RineCipherSuiteProvider};
 
 impl CipherSuiteProvider for RineCipherSuiteProvider {
     type Error = RineCryptoError;
@@ -169,7 +170,7 @@ impl CipherSuiteProvider for RineCipherSuiteProvider {
     }
 
     fn random_bytes(&self, out: &mut [u8]) -> Result<(), Self::Error> {
-        OsRng.try_fill_bytes(out).map_err(RineCryptoError::Rand)
+        getrandom::fill(out).map_err(RineCryptoError::Rand)
     }
 
     fn sign(&self, secret_key: &SignatureSecretKey, data: &[u8]) -> Result<Vec<u8>, Self::Error> {
@@ -182,7 +183,7 @@ impl CipherSuiteProvider for RineCipherSuiteProvider {
         signature: &[u8],
         data: &[u8],
     ) -> Result<(), Self::Error> {
-        Ok(self.signer.verify(public_key, signature, data)?)
+        ed25519::verify_strict(public_key, signature, data)
     }
 
     fn signature_key_generate(

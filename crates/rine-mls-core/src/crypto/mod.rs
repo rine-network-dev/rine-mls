@@ -13,6 +13,7 @@
 //! worth inheriting.
 
 mod cipher_suite;
+mod ed25519;
 mod error;
 mod kem;
 
@@ -24,6 +25,7 @@ use crate::error::RineMlsError;
 use crate::suite::RineCipherSuite;
 use kem::RineKem;
 
+pub(crate) use ed25519::is_weak_public_key;
 pub use error::{RineCryptoError, RineKemError};
 pub use kem::XWING_KEM_ID;
 

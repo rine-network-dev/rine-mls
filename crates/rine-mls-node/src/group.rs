@@ -130,7 +130,9 @@ impl MlsGroup {
         bundle.map(convert_bundle).transpose().map_err(from_core)
     }
 
-    /// Commit an inline Add — rine's steady-state one-agent-at-a-time add.
+    /// Commit an inline Add — rine's steady-state one-agent-at-a-time add. A
+    /// KeyPackage with a small-order (weak) Ed25519 leaf key throws
+    /// `RINE_MLS_WEAK_LEAF_KEY`.
     #[napi]
     pub fn add_member(&mut self, key_package: Uint8Array) -> Result<CommitBundle, MlsError> {
         self.commit(|inner| inner.add_member(&key_package))

@@ -1,6 +1,5 @@
 use mls_rs_core::crypto::{HpkePublicKey, HpkeSecretKey};
 use mls_rs_crypto_traits::{KemResult, KemType};
-use rand_core::{OsRng, RngCore};
 use zeroize::Zeroizing;
 
 use crate::crypto::error::RineKemError;
@@ -40,9 +39,7 @@ impl KemType for RineKem {
 
     fn generate(&self) -> Result<(HpkeSecretKey, HpkePublicKey), Self::Error> {
         let mut sk = Zeroizing::new([0u8; xwing::DECAPSULATION_KEY_SIZE]);
-        OsRng
-            .try_fill_bytes(&mut sk[..])
-            .map_err(RineKemError::Rand)?;
+        getrandom::fill(&mut sk[..]).map_err(RineKemError::Rand)?;
         let pk = xwing::encapsulation_key(&sk);
 
         Ok((sk.to_vec().into(), pk.to_vec().into()))
@@ -54,9 +51,7 @@ impl KemType for RineKem {
 
     fn encap(&self, remote_key: &HpkePublicKey) -> Result<KemResult, Self::Error> {
         let mut eseed = Zeroizing::new([0u8; xwing::ENCAPSULATION_SEED_SIZE]);
-        OsRng
-            .try_fill_bytes(&mut eseed[..])
-            .map_err(RineKemError::Rand)?;
+        getrandom::fill(&mut eseed[..]).map_err(RineKemError::Rand)?;
 
         let (shared_secret, enc) = xwing::encapsulate(remote_key, &eseed)?;
 

@@ -19,7 +19,6 @@
 //! performs. Encapsulation is never derandomized.
 
 use libcrux_ml_kem::mlkem768;
-use rand_core::{OsRng, RngCore};
 use zeroize::{Zeroize, Zeroizing};
 
 pub const PUBLIC_KEY_SIZE: usize = 1184;
@@ -54,7 +53,7 @@ pub enum MlKemError {
     MalformedKey,
 
     #[error("the operating system random number generator failed: {0}")]
-    Rand(rand_core::Error),
+    Rand(getrandom::Error),
 }
 
 type Result<T> = core::result::Result<T, MlKemError>;
@@ -75,9 +74,7 @@ fn as_private(bytes: &[u8]) -> Result<Zeroizing<[u8; PRIVATE_KEY_SIZE]>> {
 
 fn os_seed<const N: usize>() -> Result<Zeroizing<[u8; N]>> {
     let mut seed = Zeroizing::new([0u8; N]);
-    OsRng
-        .try_fill_bytes(seed.as_mut_slice())
-        .map_err(MlKemError::Rand)?;
+    getrandom::fill(seed.as_mut_slice()).map_err(MlKemError::Rand)?;
 
     Ok(seed)
 }

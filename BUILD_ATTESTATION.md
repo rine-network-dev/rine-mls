@@ -1,4 +1,4 @@
-# rine-mls 0.2.0 — build attestation
+# rine-mls 0.2.1 — build attestation
 
 **This is a record of one machine's build, not a reproducibility claim.** Every digest
 below was read off the artifacts on the workstation that produced them. Nothing here has
@@ -9,15 +9,15 @@ from here. Regenerate it with `./scripts/attest-mls-artifacts.sh`; do not hand-e
 The artifacts themselves are gitignored — they are compiled binaries, and the registries
 receive them directly. This manifest is the part of them that lives in the repository.
 
-Generated: 2026-10-25T14:36:06Z
+Generated: 2026-12-01T12:48:18Z
 
 ## Source
 
 | | |
 |---|---|
-| Commit | `01e9e50015f18ea81105c74b7b0e8e857a8fd9aa` |
+| Commit | `8d6363bc3ca35b27451f11a592f830d7ddd8bb31` |
 | Working tree (`rine-mls/`) | clean |
-| `rine-mls/Cargo.lock` SHA-256 | `d38e4b0fb81e7e868b26d1fcf3a048f45367c941643204639e4440f13ca9d57f` |
+| `rine-mls/Cargo.lock` SHA-256 | `8e2a4d6285e60c3c06625bf412f532095c40c94364b3e77e5f502827b97e3028` |
 
 Every build site passes `--locked`, so the dependency graph is the committed
 `Cargo.lock` and a resolver that wanted to move a dependency would have failed the build
@@ -57,23 +57,23 @@ SHA-256 over the exact files `./scripts/verify-mls-artifacts.sh` checks and
 
 | File | Bytes | SHA-256 |
 |---|---:|---|
-| `npm/linux-x64-gnu/rine-mls.linux-x64-gnu.node` | 3318192 | b61b5d349dfef581869f3fdf6e2c0099c847ce9eff805e702b70f65e5a70ef08 |
-| `npm/linux-arm64-gnu/rine-mls.linux-arm64-gnu.node` | 2493896 | 9685aabb943d9983bd676c53eb5409a7c3a723d314d9e88c66998e20c3ba4119 |
-| `npm/linux-x64-musl/rine-mls.linux-x64-musl.node` | 3314960 | c54e7c2de5ff7d54d84f5dcd5cf0194903736e67ef65b72acac690f726edfe0a |
-| `npm/linux-arm64-musl/rine-mls.linux-arm64-musl.node` | 2489720 | d7f2ad77b3e164a40becc65de75ec962e60e1e46b53f71fa61094f701836c97e |
-| `npm/darwin-x64/rine-mls.darwin-x64.node` | 6515608 | 1599c7c05ad6cd820da380ca5417cf1491ce5003463c46eb4a768d488df11c09 |
-| `npm/darwin-arm64/rine-mls.darwin-arm64.node` | 5939728 | 0b20c389a5c69a6a5cc50573d34b4747959789ac9694470229ede5fba3ea9386 |
+| `npm/linux-x64-gnu/rine-mls.linux-x64-gnu.node` | 3288496 | 8a00441fd45ccc8b6d17318d7b0bc198aed1ee943116f5c817b318ef4f91bbfe |
+| `npm/linux-arm64-gnu/rine-mls.linux-arm64-gnu.node` | 2483416 | 16571f43712215e49a4202250a9b6c026722acb6b39e063870ae427a6d902d9e |
+| `npm/linux-x64-musl/rine-mls.linux-x64-musl.node` | 3284800 | 4c1bfd847ce0d37f18d595d617f755f36ec1a37ca77ef727418b81b5157944c1 |
+| `npm/linux-arm64-musl/rine-mls.linux-arm64-musl.node` | 2478808 | a42ac8268984bf7de065f9068fe6a1283fb9ff6dc8602bfb8518f8eae1abb269 |
+| `npm/darwin-x64/rine-mls.darwin-x64.node` | 6451968 | 9beb1270f3e922222db87f0d2229a113b5b57af47472ec950afd073c7a3b51f7 |
+| `npm/darwin-arm64/rine-mls.darwin-arm64.node` | 5871952 | bac95813e587cb3f72e08670586254081ad76c845c0a3e0c6da3358a01bd6f73 |
 
 ### abi3 wheels — `dist-wheels/`
 
 | File | Bytes | SHA-256 |
 |---|---:|---|
-| `rine_mls-0.2.0-cp39-abi3-macosx_10_12_x86_64.whl` | 2399334 | 1eb084ecc9a4c10b4760f8414fbf51f82c20613bccb312001e82dfce5764a123 |
-| `rine_mls-0.2.0-cp39-abi3-macosx_11_0_arm64.whl` | 2274751 | 2ba23f1c5a7c2976d47fc8808f55e76f2e8a5d624528d37a698fc367eb42da43 |
-| `rine_mls-0.2.0-cp39-abi3-manylinux_2_17_aarch64.manylinux2014_aarch64.whl` | 1174445 | 73bafccf0a5b1079ba529fedb1e2b574a3b3e8c32d51e8feca7d71f8941e268b |
-| `rine_mls-0.2.0-cp39-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.whl` | 1322754 | 7e82a361d5a828107514dde8a571c7cffd7e8c6d791962ebb2c977df0cabed13 |
-| `rine_mls-0.2.0-cp39-abi3-musllinux_1_2_aarch64.whl` | 1171447 | 9a5ea2b56ce8c4277ea97a1c7984f1a690ca4b493ab1d70136d1bb931561298f |
-| `rine_mls-0.2.0-cp39-abi3-musllinux_1_2_x86_64.whl` | 1322257 | 965ad3e67f07fe64b0607ec24e5b820a7d9212c0d4babd3cc3bdc2b50d9039b8 |
+| `rine_mls-0.2.1-cp39-abi3-macosx_10_12_x86_64.whl` | 2401320 | 8df935b3e415b5a38aa4a7273767faee5d8eda5a7a0054009f8d0dfb356a1a91 |
+| `rine_mls-0.2.1-cp39-abi3-macosx_11_0_arm64.whl` | 2263299 | eb751065dc052389797520101301b51bac6281c1c4fc0b9805cc1e5721c02b5d |
+| `rine_mls-0.2.1-cp39-abi3-manylinux_2_17_aarch64.manylinux2014_aarch64.whl` | 1167276 | 34a3a2c3aa49e31593cb31b894f4fcb4ac29715fcc3f7902e31dc5fe012b15c9 |
+| `rine_mls-0.2.1-cp39-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.whl` | 1315250 | db5f0843c965d92f3163cd703cecbaf8d3e7c078e7a57538b56fe736ee415bdf |
+| `rine_mls-0.2.1-cp39-abi3-musllinux_1_2_aarch64.whl` | 1164518 | 70f75aafedd3a81a78baff4fee6284731ca0b2cb99bc5b6ef4786f6792945eee |
+| `rine_mls-0.2.1-cp39-abi3-musllinux_1_2_x86_64.whl` | 1313770 | 919264aaadecfb59e630d1842b986b4e15e7bd22e649dcc5da0368e2d3c2d980 |
 
 ## What has been checked against these bytes, and what has not
 

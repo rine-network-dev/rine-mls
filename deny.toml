@@ -1,6 +1,6 @@
 # cargo-deny — the supply-chain gate on rine's MLS core.
 #
-# 208 transitive packages sit on rine's E2EE path. `cargo fmt`, `clippy` and the
+# 198 transitive packages sit on rine's E2EE path. `cargo fmt`, `clippy` and the
 # test suite say nothing at all about any of them: whether one carries a
 # published advisory, what its licence obliges rine to, or whether the
 # dependency graph quietly grew a second copy of a crypto crate. This file is
@@ -31,17 +31,7 @@ all-features = true
 # is a decision to record and justify, not a formatting fix.
 db-urls = ["https://github.com/rustsec/advisory-db"]
 yanked = "deny"
-ignore = [
-    # crypto-bigint 0.5.5 arrives only through the P-256/P-384 code in
-    # mls-rs-crypto-rustcrypto. The one MLS suite rine uses signs with Ed25519
-    # and refuses every other suite id, so that code never handles rine's
-    # secrets. Pinned by rine-mls/crates/rine-mls-core/tests/cipher_suites.rs::
-    # test_provider_when_built_offers_only_xwing_with_ed25519_and_never_a_p256_or_p384_suite
-    # (0xF057 only, Ed25519 signer, X-Wing KEM, every P-256/P-384 id refused);
-    # if it goes red this ignore is no longer justified.
-    # Revisit when mls-rs ships a provider on crypto-bigint >= 0.7.6.
-    "RUSTSEC-2026-0387",
-]
+ignore = []
 
 [licenses]
 # Allowlist, never a denylist: a licence nobody thought about fails the gate,
@@ -73,16 +63,18 @@ allow = [
 # of the same primitive, only one of which the exact-pinning in Cargo.toml is
 # actually pinning — so duplicates are a warning by default and an error for the
 # crates the E2EE path runs on.
-# Three duplicates are present today and all three are warnings on every run,
-# by design — none is a second copy of a primitive on the shipped path:
-#   * `rand_core` 0.6.4 / 0.10.1 — 0.10.1 arrives only through `x-wing`, which
-#     is a DEV dependency (the X-Wing cross-implementation check). It is in no
-#     published addon or wheel.
-#   * `sec1` 0.7.3 / 0.8.1 — both under mls-rs-crypto-rustcrypto's own graph.
+# Two duplicates are present today and are a warning on every run, by design —
+# neither is a second copy of a primitive on the shipped path:
 #   * `syn` 2.0.119 / 3.0.3 — proc-macro build time only.
-# Promoting any of them to an error would fail the gate on a state that has
-# already been looked at, which is how a gate stops being read.
+#   * `sha3` 0.11.0 / 0.12.0 — dev-only: the x-wing cross-check test's own
+#     dependency tree (ml-kem on 0.11, x-wing on 0.12). Visible since dev
+#     dependencies were included below.
+# Promoting it to an error would fail the gate on a state that has already been
+# looked at, which is how a gate stops being read.
 multiple-versions = "warn"
+# Dev dependencies count too: before RUSTSEC-2026-0620 the x-wing cross-check
+# held a second curve25519-dalek (5.0.0) that a shipped-path-only check never saw.
+multiple-versions-include-dev = true
 wildcards = "deny"
 allow-wildcard-paths = true
 
@@ -103,6 +95,13 @@ deny-multiple-versions = true
 
 [[bans.deny]]
 crate = "mls-rs-core"
+deny-multiple-versions = true
+
+[[bans.deny]]
+# The field and group arithmetic under both Ed25519 and X25519, and the crate
+# RUSTSEC-2026-0620 was against. A second copy is two curve implementations in
+# one binary, one of which the exact dalek pins no longer name: red, not a warning.
+crate = "curve25519-dalek"
 deny-multiple-versions = true
 
 [[bans.deny]]

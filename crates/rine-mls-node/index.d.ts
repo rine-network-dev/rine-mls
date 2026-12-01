@@ -25,7 +25,8 @@ export declare class AllowedIdentities {
    * A leaf may replace another leaf of the same agent only when its
    * generation is strictly greater. Inserting a pair again with the same
    * generation does nothing; with a different generation it throws
-   * `RINE_MLS_ALLOWED_GENERATION_CONFLICT` and the set keeps the first.
+   * `RINE_MLS_ALLOWED_GENERATION_CONFLICT` and the set keeps the first. A
+   * small-order (weak) Ed25519 key is refused with `RINE_MLS_WEAK_LEAF_KEY`.
    */
   insert(agentId: Uint8Array, leafPublicKey: Uint8Array, keyGen: number): void
   /** Whether the pair `(agentId, leafPublicKey)` is in the set. */
@@ -299,7 +300,11 @@ export declare class MlsGroup {
    * Welcome join, which mints no commit.
    */
   lastCommit(): CommitBundle | null
-  /** Commit an inline Add — rine's steady-state one-agent-at-a-time add. */
+  /**
+   * Commit an inline Add — rine's steady-state one-agent-at-a-time add. A
+   * KeyPackage with a small-order (weak) Ed25519 leaf key throws
+   * `RINE_MLS_WEAK_LEAF_KEY`.
+   */
   addMember(keyPackage: Uint8Array): CommitBundle
   /**
    * Commit inline Adds for every claimed KeyPackage, in one commit.
@@ -527,7 +532,7 @@ export const KEY_PACKAGE_TARGET: number
  * The leaf signature key a KeyPackage carries, as the raw 32 bytes. The caller
  * compares it with the key it chain-verified for the agent that published the
  * KeyPackage. The KeyPackage's own signature is checked when an Add is built,
- * not here.
+ * not here. A small-order (weak) Ed25519 key throws `RINE_MLS_WEAK_LEAF_KEY`.
  */
 export declare function keyPackageSignatureKey(keyPackage: Uint8Array): Uint8Array
 

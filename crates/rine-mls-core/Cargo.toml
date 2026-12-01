@@ -23,7 +23,12 @@ libcrux-ml-kem.workspace = true
 libcrux-sha3.workspace = true
 libcrux-ml-dsa.workspace = true
 x25519-dalek.workspace = true
-rand_core.workspace = true
+getrandom.workspace = true
+
+# getrandom has no default backend on wasm32-unknown-unknown; this is the one
+# the browser provides.
+[target.'cfg(all(target_arch = "wasm32", target_os = "unknown"))'.dependencies]
+getrandom = { workspace = true, features = ["wasm_js"] }
 
 [dev-dependencies]
 tempfile = "3"

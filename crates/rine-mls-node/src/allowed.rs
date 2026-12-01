@@ -43,7 +43,8 @@ impl AllowedIdentities {
     /// A leaf may replace another leaf of the same agent only when its
     /// generation is strictly greater. Inserting a pair again with the same
     /// generation does nothing; with a different generation it throws
-    /// `RINE_MLS_ALLOWED_GENERATION_CONFLICT` and the set keeps the first.
+    /// `RINE_MLS_ALLOWED_GENERATION_CONFLICT` and the set keeps the first. A
+    /// small-order (weak) Ed25519 key is refused with `RINE_MLS_WEAK_LEAF_KEY`.
     #[napi]
     pub fn insert(
         &self,

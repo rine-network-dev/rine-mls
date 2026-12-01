@@ -60,7 +60,9 @@ seen by the clients already open. A client's own pair belongs in its set.
 The third `insert` argument is the generation the agent's certificate chain signs for that
 key. A leaf may replace another leaf of the same agent only at a strictly newer
 generation, and inserting a pair again at a different generation fails
-`RINE_MLS_ALLOWED_GENERATION_CONFLICT`.
+`RINE_MLS_ALLOWED_GENERATION_CONFLICT`. A small-order (weak) Ed25519 leaf key is refused
+with `RINE_MLS_WEAK_LEAF_KEY` (`WeakLeafKeyError`), by `insert`, `add_member`, `add_members`
+and `key_package_signature_key` alike.
 
 ## Resync
 

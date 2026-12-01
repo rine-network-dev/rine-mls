@@ -13,6 +13,7 @@ use mls_rs_core::crypto::SignaturePublicKey;
 
 pub use provider::{AllowedSetIdentityProvider, IdentityError};
 
+use crate::crypto::is_weak_public_key;
 use crate::error::{LeafUpdateFault, RineMlsError};
 
 /// The `(agent id, leaf signature key)` pairs a client accepts as group
@@ -38,12 +39,17 @@ impl AllowedIdentities {
     /// chain signs for that key. Admitting a pair again at the same generation
     /// changes nothing; at another one is refused and the set keeps the first,
     /// because a pair has one generation and two answers mean a caller bug.
+    /// A small-order leaf key is refused outright
+    /// ([`LeafUpdateFault::WeakLeafKey`]): the set is the one door a leaf key
+    /// walks through to be seated, so no weak key is ever in it.
     pub fn insert(
         &self,
         agent_id: &[u8],
         leaf_public_key: &[u8],
         generation: u32,
     ) -> Result<(), RineMlsError> {
+        refuse_weak_leaf_key(agent_id, leaf_public_key)?;
+
         let mut pairs = self.pairs.write().unwrap_or_else(PoisonError::into_inner);
 
         match pairs.entry(pair(agent_id, leaf_public_key)) {
@@ -80,6 +86,22 @@ impl AllowedIdentities {
     pub(super) fn allows(&self, identity: &SigningIdentity) -> bool {
         self.generation(identity).is_some()
     }
+}
+
+/// Refuse a small-order Ed25519 leaf signature key, naming the agent that
+/// offered it.
+pub(crate) fn refuse_weak_leaf_key(
+    agent_id: &[u8],
+    leaf_public_key: &[u8],
+) -> Result<(), RineMlsError> {
+    if is_weak_public_key(leaf_public_key) {
+        return Err(LeafUpdateFault::WeakLeafKey {
+            agent_id: agent_id.to_vec(),
+        }
+        .into());
+    }
+
+    Ok(())
 }
 
 fn pair(agent_id: &[u8], leaf_public_key: &[u8]) -> SigningIdentity {

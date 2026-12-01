@@ -24,6 +24,14 @@ impl Record {
             .unwrap_or_else(|| panic!("fixture record `{}` has no field `{name}`", self.label))
     }
 
+    /// Every `(name, bytes)` field, for a record whose field names are data
+    /// (the paths of a recorded store) rather than a fixed schema.
+    pub fn fields(&self) -> impl Iterator<Item = (&str, &[u8])> {
+        self.fields
+            .iter()
+            .map(|(name, bytes)| (name.as_str(), bytes.as_slice()))
+    }
+
     pub fn array<const N: usize>(&self, name: &str) -> [u8; N] {
         self.bytes(name).try_into().unwrap_or_else(|_| {
             panic!(

@@ -282,10 +282,9 @@ fn test_add_member_when_the_key_package_is_a_stock_classical_one_is_refused_by_n
     ));
 }
 
-/// Pins the claim `rine-mls/deny.toml` makes to ignore RUSTSEC-2026-0387
-/// (crypto-bigint, reached only through mls-rs-crypto-rustcrypto's P-256/P-384
-/// code): the one suite rine builds is 0xF057 with Ed25519 signatures and the
-/// X-Wing KEM, and no P-256/P-384 suite is offered or accepted.
+/// The one suite rine builds is 0xF057 with Ed25519 signatures and the X-Wing
+/// KEM, and no P-256/P-384 suite is offered or accepted, so the provider's
+/// NIST-curve code never handles rine's secrets.
 #[test]
 fn test_provider_when_built_offers_only_xwing_with_ed25519_and_never_a_p256_or_p384_suite() {
     assert_eq!(

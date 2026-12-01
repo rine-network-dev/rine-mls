@@ -124,7 +124,9 @@ impl MlsGroup {
         bundle.map(convert_bundle).transpose().map_err(from_core)
     }
 
-    /// Commit an inline Add — rine's steady-state one-agent-at-a-time add.
+    /// Commit an inline Add — rine's steady-state one-agent-at-a-time add. A
+    /// KeyPackage with a small-order (weak) Ed25519 leaf key raises
+    /// ``WeakLeafKeyError``.
     fn add_member(&mut self, key_package: &[u8]) -> PyResult<CommitBundle> {
         self.commit(|inner| inner.add_member(key_package))
     }

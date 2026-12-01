@@ -13,6 +13,7 @@ pub mod scale;
 pub mod seat;
 pub mod trio;
 pub mod unit_costs;
+pub mod weak_keys;
 
 use std::fs;
 use std::path::{Path, PathBuf};

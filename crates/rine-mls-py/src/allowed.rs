@@ -31,7 +31,8 @@ impl AllowedIdentities {
     /// A leaf may replace another leaf of the same agent only when its
     /// generation is strictly greater. Inserting a pair again with the same
     /// generation does nothing; with a different generation it raises
-    /// ``AllowedGenerationConflictError`` and the set keeps the first.
+    /// ``AllowedGenerationConflictError`` and the set keeps the first. A
+    /// small-order (weak) Ed25519 key is refused with ``WeakLeafKeyError``.
     fn insert(&self, agent_id: &[u8], leaf_public_key: &[u8], key_gen: u32) -> PyResult<()> {
         self.inner
             .insert(agent_id, leaf_public_key, key_gen)

@@ -105,6 +105,7 @@ rine_exceptions! {
     AmbiguousSeat => AmbiguousSeatError,
     GroupInfoWithoutTree => GroupInfoWithoutTreeError,
     AllowedGenerationConflict => AllowedGenerationConflictError,
+    WeakLeafKey => WeakLeafKeyError,
     LeafAlreadyCurrent => LeafAlreadyCurrentError,
     SignerLeafMismatch => SignerLeafMismatchError,
     // A subclass of `MlsProtocolError`: a resync that changes the key used to

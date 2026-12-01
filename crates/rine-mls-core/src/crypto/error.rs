@@ -12,7 +12,7 @@ pub enum RineKemError {
     XWing(#[from] XWingError),
 
     #[error("the operating system random number generator failed: {0}")]
-    Rand(rand_core::Error),
+    Rand(getrandom::Error),
 }
 
 impl IntoAnyError for RineKemError {
@@ -39,11 +39,22 @@ pub enum RineCryptoError {
     #[error(transparent)]
     Signature(#[from] EcSignerError),
 
+    #[error("the signature does not verify under the signature public key")]
+    InvalidSignature,
+
+    #[error("the signature public key is not a valid Ed25519 point")]
+    InvalidSignatureKey,
+
+    /// A small-order public key: it would verify trivial forgeries, so it is
+    /// refused as a verification key and never admitted as a leaf key.
+    #[error("the signature public key is a small-order Ed25519 point")]
+    WeakSignatureKey,
+
     #[error(transparent)]
     Hpke(#[from] HpkeError),
 
     #[error("the operating system random number generator failed: {0}")]
-    Rand(rand_core::Error),
+    Rand(getrandom::Error),
 }
 
 impl IntoAnyError for RineCryptoError {
