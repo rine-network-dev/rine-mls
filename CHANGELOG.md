@@ -5,6 +5,19 @@ documented here.
 
 This project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.2.2] - 2026-12-14
+
+Dependency update. The code, outputs and stored group state are unchanged, and this
+release interoperates with 0.2.1 and 0.2.0 in both directions.
+
+### Changed
+
+- **ecdsa 0.17.1.** The crypto dependencies move to ecdsa 0.17.1, which fixes
+  RUSTSEC-2026-0675. The advisory concerns P-521 signatures; `rine-mls` uses P-256 and
+  P-384 only, so earlier releases were not exposed.
+- **serde 1.0.230.** serde 1.0.229, which 0.2.1 was built with, has been withdrawn from
+  crates.io.
+
 ## [0.2.1] - 2026-12-01
 
 Crypto dependency update with one new refusal. Outputs and stored group state are
